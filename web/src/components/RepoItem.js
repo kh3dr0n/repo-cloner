@@ -40,7 +40,9 @@ const RepoItem = ({ repository, onRemove, onTriggerBackup, onDownload }) => {
     setActionLoading(`download-${format}`);
     try {
       await onDownload(repository.id, format);
-    } finally {
+      // Keep loading state for a moment to show feedback
+      setTimeout(() => setActionLoading(''), 1000);
+    } catch (error) {
       setActionLoading('');
     }
   };
@@ -66,14 +68,28 @@ const RepoItem = ({ repository, onRemove, onTriggerBackup, onDownload }) => {
                 onClick={() => handleDownload('zip')}
                 disabled={actionLoading === 'download-zip'}
               >
-                {actionLoading === 'download-zip' ? 'Downloading...' : 'ZIP'}
+                {actionLoading === 'download-zip' ? (
+                  <>
+                    <div className="spinner"></div>
+                    Downloading...
+                  </>
+                ) : (
+                  'ZIP'
+                )}
               </button>
               <button
                 className="btn btn-success"
                 onClick={() => handleDownload('tar')}
                 disabled={actionLoading === 'download-tar'}
               >
-                {actionLoading === 'download-tar' ? 'Downloading...' : 'TAR'}
+                {actionLoading === 'download-tar' ? (
+                  <>
+                    <div className="spinner"></div>
+                    Downloading...
+                  </>
+                ) : (
+                  'TAR'
+                )}
               </button>
             </>
           )}
@@ -83,7 +99,14 @@ const RepoItem = ({ repository, onRemove, onTriggerBackup, onDownload }) => {
               onClick={handleTriggerBackup}
               disabled={actionLoading === 'backup'}
             >
-              {actionLoading === 'backup' ? 'Backing up...' : 'Backup'}
+              {actionLoading === 'backup' ? (
+                <>
+                  <div className="spinner"></div>
+                  Backing up...
+                </>
+              ) : (
+                'Backup'
+              )}
             </button>
           )}
           <button
@@ -91,7 +114,14 @@ const RepoItem = ({ repository, onRemove, onTriggerBackup, onDownload }) => {
             onClick={handleRemove}
             disabled={actionLoading === 'remove'}
           >
-            {actionLoading === 'remove' ? 'Removing...' : 'Remove'}
+            {actionLoading === 'remove' ? (
+              <>
+                <div className="spinner"></div>
+                Removing...
+              </>
+            ) : (
+              'Remove'
+            )}
           </button>
         </div>
       </div>

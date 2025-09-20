@@ -2,6 +2,8 @@
 
 A Go service that automatically backs up public Git repositories. The service provides a REST API to manage repositories and automatically refreshes them every 8 hours.
 
+![Screenshot](screenshot.jpg)
+
 ## Features
 
 - Add/remove public Git repositories for backup
