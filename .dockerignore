@@ -1,0 +1,13 @@
+backups/
+*.md
+.git
+.gitignore
+docker-compose.yml
+Dockerfile
+
+# Node modules and build artifacts
+web/node_modules/
+web/.npm/
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*

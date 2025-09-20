@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Go backend
+  repo-cloner-api:
+    build:
+      context: .
+      target: go-builder
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backups:/data/backups
+      - .:/app
+    environment:
+      - PORT=8080
+      - BACKUP_DIR=/data/backups
+    working_dir: /app
+    command: go run main.go
+    restart: unless-stopped
+
+  # React frontend (development)
+  repo-cloner-web:
+    image: node:18-alpine
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+    working_dir: /app
+    command: sh -c "npm install && npm start"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080
+    restart: unless-stopped
